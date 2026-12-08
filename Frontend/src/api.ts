@@ -15,7 +15,7 @@ type InvokeResponse = {
   result: ApiBattleResult
 }
 
-const API_BASE_URL = "http://localhost:3000" 
+const API_BASE_URL = "https://ai-battle-arena-15o7.onrender.com" 
 
 export async function invokeBattle(problem: string): Promise<ApiBattleResult> {
   const response = await fetch(`${API_BASE_URL}/invoke`, {
