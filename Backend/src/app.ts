@@ -1,6 +1,8 @@
 import express from "express";
 import runGraph from "./services/graph.service.js";
 const app = express();
+app.use(express.static("./public"))
+
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", process.env.FRONTEND_ORIGIN ?? "http://localhost:5173");
   res.header("Access-Control-Allow-Methods", "GET,POST,OPTIONS");

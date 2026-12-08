@@ -15,7 +15,7 @@ type InvokeResponse = {
   result: ApiBattleResult
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
+const API_BASE_URL = "http://localhost:3000" 
 
 export async function invokeBattle(problem: string): Promise<ApiBattleResult> {
   const response = await fetch(`${API_BASE_URL}/invoke`, {
