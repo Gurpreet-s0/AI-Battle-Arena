@@ -27,7 +27,7 @@ async function solutionNode(state: typeof graphState.State) {
   const sol1 = await mistralModel.invoke([
     { role: "user", content: state.problem },
   ]);
-  const sol2 = await geminiModel.invoke([
+  const sol2 = await cohereModel.invoke([
     { role: "user", content: state.problem },
   ]);
 

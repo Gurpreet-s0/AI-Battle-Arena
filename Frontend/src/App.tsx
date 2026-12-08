@@ -23,14 +23,14 @@ const exampleBattle: Battle = {
   problem: exampleProblem,
   solutions: [
     { model: 'Mistral', provider: 'Mistral AI', initials: 'M', score: 8, text: 'A factorial is a simple way to multiply all the whole numbers from 1 up to a given number.\n\nFor example:\n• 5! = 5 × 4 × 3 × 2 × 1 = 120\n• 3! = 3 × 2 × 1 = 6\n\nIt is a shortcut for multiplying a series of numbers in order.', reasoning: 'Clear and concise with good examples, making it very easy to understand quickly.' },
-    { model: 'Gemini', provider: 'Google', initials: 'G', score: 9.5, text: 'In the simplest terms, a factorial is a shortcut for multiplying a whole number by every whole number below it down to 1.\n\nWe use an exclamation mark (!) to mean factorial.\n\nFor example\nWhat is 3! (read as “3 factorial”)?\n3 × 2 × 1 = 6\n\nWhy do we use it?\nIt tells you how many different ways you can arrange things.', reasoning: 'Excellent context, notation, and real-world intuition. The books example makes the concept memorable.' },
+    { model: 'Cohere', provider: 'Cohere AI', initials: 'G', score: 9.5, text: 'In the simplest terms, a factorial is a shortcut for multiplying a whole number by every whole number below it down to 1.\n\nWe use an exclamation mark (!) to mean factorial.\n\nFor example\nWhat is 3! (read as “3 factorial”)?\n3 × 2 × 1 = 6\n\nWhy do we use it?\nIt tells you how many different ways you can arrange things.', reasoning: 'Excellent context, notation, and real-world intuition. The books example makes the concept memorable.' },
   ],
 }
 
 function toBattle(result: ApiBattleResult): Battle {
   return { problem: result.problem, solutions: [
     { model: 'Mistral', provider: 'Mistral AI', initials: 'M', score: result.judge.solution_1_Score, text: result.solution1, reasoning: result.judge.solution_1_reasoning },
-    { model: 'Gemini', provider: 'Google', initials: 'G', score: result.judge.solution_2_Score, text: result.solution2, reasoning: result.judge.solution_2_reasoning },
+    { model: 'Cohere', provider: 'Cohere AI', initials: 'G', score: result.judge.solution_2_Score, text: result.solution2, reasoning: result.judge.solution_2_reasoning },
   ] }
 }
 
